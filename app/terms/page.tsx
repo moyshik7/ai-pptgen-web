@@ -13,7 +13,7 @@ export default function TermsPage() {
       <main className="flex-1 py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold">Terms of Service</h1>
-          <p className="mt-4 text-muted-foreground">Last updated: December 13, 2024</p>
+          <p className="mt-4 text-muted-foreground">Last updated: December 13, 2025</p>
 
           <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
             <section className="mt-8">
