@@ -52,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       avatar?: string
     }) => {
       try {
-        console.log("[v0] Calling login API with:", discordData)
+        console.log("[Chitrolekha] Calling login API with:", discordData)
         const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
           method: "POST",
           headers: {
@@ -61,9 +61,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           body: JSON.stringify(discordData),
         })
 
-        console.log("[v0] API response status:", response.status)
+        console.log("[Chitrolekha] API response status:", response.status)
         const data = await response.json()
-        console.log("[v0] API response data:", data)
+        console.log("[Chitrolekha] API response data:", data)
 
         // Check if response has success field, or if it directly has token/user
         const isSuccess = data.success === true || (data.token && data.user) || response.ok
@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             avatar: discordData.avatar,
           }
 
-          console.log("[v0] Login successful, setting token and user")
+          console.log("[Chitrolekha] Login successful, setting token and user")
           setToken(authToken)
           setUser(authUser)
           localStorage.setItem("chitrolekha_token", authToken)
@@ -86,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           throw new Error(data.message || data.error || "Login failed")
         }
       } catch (error) {
-        console.error("[v0] Login error:", error)
+        console.error("[Chitrolekha] Login error:", error)
         throw error
       }
     },
