@@ -14,28 +14,7 @@ const recentProjects = [
     id: "1",
     title: "Quarterly Business Review",
     slides: 12,
-    createdAt: "2024-12-10",
-    status: "completed",
-  },
-  {
-    id: "2",
-    title: "Product Launch Strategy",
-    slides: 8,
-    createdAt: "2024-12-08",
-    status: "completed",
-  },
-  {
-    id: "3",
-    title: "Team Training Materials",
-    slides: 15,
-    createdAt: "2024-12-05",
-    status: "completed",
-  },
-  {
-    id: "4",
-    title: "Market Research Analysis",
-    slides: 10,
-    createdAt: "2024-12-01",
+    createdAt: "2025-12-10",
     status: "completed",
   },
 ]
@@ -60,7 +39,7 @@ export function ProfileContent() {
             <Badge variant="secondary">Free Plan</Badge>
             <Badge variant="outline" className="gap-1">
               <Calendar className="h-3 w-3" />
-              Joined Dec 2024
+              All these data are randomly generated. We are working on integrating real user data.
             </Badge>
           </div>
         </div>
