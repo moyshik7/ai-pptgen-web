@@ -34,7 +34,7 @@ export function OneNightStand() {
               <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" />
-                  <span className="text-sm">Unlimited presentations</span>
+                  <span className="text-sm">9 presentations</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" />
@@ -52,10 +52,6 @@ export function OneNightStand() {
                   <Check className="h-4 w-4 text-primary" />
                   <span className="text-sm">Priority support</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span className="text-sm">Custom branding</span>
-                </div>
               </div>
             </div>
 
@@ -66,7 +62,7 @@ export function OneNightStand() {
                 <span className="text-lg font-semibold">72 Hours of Pro</span>
               </div>
               <div className="mt-4 text-center">
-                <span className="text-5xl font-bold">৳149</span>
+                <span className="text-5xl font-bold">৳99</span>
                 <span className="text-muted-foreground">/once</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">One-time payment</p>
