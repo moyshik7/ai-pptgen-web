@@ -19,7 +19,7 @@ const recentProjects = [
   },
 ]
 
-export function ProfileContent() {
+export function ProfileDemoContent() {
   const { user } = useAuth()
 
   return (
@@ -52,25 +52,25 @@ export function ProfileContent() {
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-3xl font-bold text-primary">4</div>
+            <div className="text-3xl font-bold text-primary">67</div>
             <div className="text-sm text-muted-foreground">Presentations</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-3xl font-bold text-primary">45</div>
+            <div className="text-3xl font-bold text-primary">67</div>
             <div className="text-sm text-muted-foreground">Total Slides</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-3xl font-bold text-primary">5</div>
+            <div className="text-3xl font-bold text-primary">67</div>
             <div className="text-sm text-muted-foreground">Free Credits</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-3xl font-bold text-primary">12h</div>
+            <div className="text-3xl font-bold text-primary">67h</div>
             <div className="text-sm text-muted-foreground">Time Saved</div>
           </CardContent>
         </Card>

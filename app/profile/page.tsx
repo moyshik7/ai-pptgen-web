@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { useAuth } from "@/contexts/auth-context"
-import { ProfileContent } from "@/components/profile/profile-content"
+import { ProfileDemoContent } from "@/components/profile/profile-content"
 import { Loader2 } from "lucide-react"
 
 export default function ProfilePage() {
@@ -34,7 +34,7 @@ export default function ProfilePage() {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1 py-12">
-        <ProfileContent />
+        <ProfileDemoContent />
       </main>
       <Footer />
     </div>
