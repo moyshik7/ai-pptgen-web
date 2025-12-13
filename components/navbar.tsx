@@ -25,7 +25,7 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
               <Image src="/logo.png" alt="Chitrolekha Logo" width={128} height={128} />
             </div>
             <span className="text-xl font-bold text-foreground">Chitrolekha - চিত্রলেখা</span>

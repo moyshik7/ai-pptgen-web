@@ -1,5 +1,6 @@
-import Link from "next/link"
-import { Sparkles } from "lucide-react"
+import Link from "next/link";
+import { Sparkles } from "lucide-react";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -9,14 +10,19 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-                <Sparkles className="h-5 w-5 text-primary-foreground" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white">
+                <Image
+                  src="/logo.png"
+                  alt="Chitrolekha Logo"
+                  width={128}
+                  height={128}
+                />
               </div>
               <span className="text-xl font-bold">Chitrolekha</span>
             </Link>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
-              Transform your ideas into stunning presentations with AI. From text to thesis, we help you create
-              professional slides in seconds.
+              Transform your ideas into stunning presentations with AI. From
+              text to thesis, we help you create professional slides in seconds.
             </p>
           </div>
 
@@ -25,12 +31,18 @@ export function Footer() {
             <h3 className="text-sm font-semibold">Product</h3>
             <ul className="mt-4 space-y-3">
               <li>
-                <Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/pricing"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link href="/generate" className="text-sm text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/generate"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
                   Generate
                 </Link>
               </li>
@@ -41,12 +53,18 @@ export function Footer() {
             <h3 className="text-sm font-semibold">Legal</h3>
             <ul className="mt-4 space-y-3">
               <li>
-                <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/terms"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/terms"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
                   Privacy Policy
                 </Link>
               </li>
@@ -61,5 +79,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
