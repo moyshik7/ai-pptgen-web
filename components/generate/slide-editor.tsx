@@ -6,6 +6,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { 
   Plus, 
   Trash2, 
@@ -14,8 +27,11 @@ import {
   Download,
   Loader2,
   Edit2,
+  Palette,
+  Eye,
+  FileText,
 } from "lucide-react"
-import { generatePPTX } from "@/lib/pptx-generator"
+import { generatePPTX, generatePDF } from "@/lib/pptx-generator"
 import { toast } from "sonner"
 
 interface Slide {
@@ -37,12 +53,26 @@ interface SlideEditorProps {
   onDownload?: (fileName: string) => void
 }
 
+const AVAILABLE_THEMES = [
+  { value: "modern", label: "Modern" },
+  { value: "gradient", label: "Gradient" },
+  { value: "pastel", label: "Pastel" },
+  { value: "dark", label: "Dark" },
+  { value: "pink", label: "Pink" },
+  { value: "leaves", label: "Leaves" },
+  { value: "medical", label: "Medical" },
+  { value: "vintage", label: "Vintage" },
+] as const
+
 export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
   const [slides, setSlides] = useState<Slide[]>(slideData.slides)
   const [presentationTitle, setPresentationTitle] = useState(slideData.title)
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
   const [isDownloading, setIsDownloading] = useState(false)
   const [isEditingTitle, setIsEditingTitle] = useState(false)
+  const [selectedTheme, setSelectedTheme] = useState<"modern" | "gradient" | "pastel" | "dark" | "pink" | "leaves" | "medical" | "vintage">("modern")
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false)
+  const [previewSlideIndex, setPreviewSlideIndex] = useState(0)
 
   const currentSlide = slides[currentSlideIndex]
 
@@ -121,7 +151,7 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
     setCurrentSlideIndex(index + 1)
   }
 
-  const handleDownload = async () => {
+  const handleDownloadPPTX = async () => {
     setIsDownloading(true)
     try {
       const fileName = `${presentationTitle || "presentation"}.pptx`
@@ -131,10 +161,10 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
           imagequery: slideData.imagequery,
           slides,
         },
-        theme: "modern",
+        theme: selectedTheme,
         fileName,
       })
-      toast.success("Presentation downloaded successfully!")
+      toast.success("Presentation downloaded as PPTX!")
       onDownload?.(fileName)
     } catch (error) {
       console.error("Download error:", error)
@@ -144,10 +174,33 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
     }
   }
 
+  const handleDownloadPDF = async () => {
+    setIsDownloading(true)
+    try {
+      const fileName = `${presentationTitle || "presentation"}.pdf`
+      await generatePDF({
+        slideData: {
+          title: presentationTitle,
+          imagequery: slideData.imagequery,
+          slides,
+        },
+        theme: selectedTheme,
+        fileName,
+      })
+      toast.success("Presentation downloaded as PDF!")
+      onDownload?.(fileName)
+    } catch (error) {
+      console.error("PDF download error:", error)
+      toast.error("Failed to download as PDF. Please try again.")
+    } finally {
+      setIsDownloading(false)
+    }
+  }
+
   return (
     <div className="flex h-full flex-col gap-4 p-6">
       {/* Header with title and download */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <div className="flex-1">
           {isEditingTitle ? (
             <div className="flex items-center gap-2">
@@ -174,24 +227,65 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
           )}
           <p className="text-sm text-muted-foreground">{slides.length} slides total</p>
         </div>
-        <Button 
-          onClick={handleDownload}
-          disabled={isDownloading}
-          className="gap-2"
-          size="lg"
-        >
-          {isDownloading ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Generating...
-            </>
-          ) : (
-            <>
-              <Download className="h-4 w-4" />
-              Download PPTX
-            </>
-          )}
-        </Button>
+        <div className="flex flex-col gap-2">
+          <div className="flex gap-2">
+            <Button 
+              onClick={() => setIsPreviewOpen(true)}
+              variant="outline"
+              className="gap-2"
+              size="lg"
+            >
+              <Eye className="h-4 w-4" />
+              Preview
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button 
+                  disabled={isDownloading}
+                  className="gap-2"
+                  size="lg"
+                >
+                  {isDownloading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Downloading...
+                    </>
+                  ) : (
+                    <>
+                      <Download className="h-4 w-4" />
+                      Download
+                    </>
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={handleDownloadPPTX} disabled={isDownloading}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Download as PPTX
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleDownloadPDF} disabled={isDownloading}>
+                  <FileText className="mr-2 h-4 w-4" />
+                  Download as PDF
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+          <div className="flex items-center gap-2">
+            <Palette className="h-4 w-4 text-muted-foreground" />
+            <Select value={selectedTheme} onValueChange={(value: any) => setSelectedTheme(value)}>
+              <SelectTrigger className="w-44">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {AVAILABLE_THEMES.map((theme) => (
+                  <SelectItem key={theme.value} value={theme.value}>
+                    {theme.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
       </div>
 
       <div className="flex flex-1 gap-6 overflow-hidden">
@@ -351,6 +445,75 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
           )}
         </div>
       </div>
+
+      {/* Preview Modal */}
+      {isPreviewOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <Card className="w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+              <div>
+                <CardTitle className="text-2xl">{presentationTitle}</CardTitle>
+                <CardDescription>
+                  Slide {previewSlideIndex + 1} of {slides.length}
+                </CardDescription>
+              </div>
+              <Button
+                onClick={() => setIsPreviewOpen(false)}
+                variant="ghost"
+                className="h-8 w-8 p-0"
+              >
+                ✕
+              </Button>
+            </CardHeader>
+            <CardContent className="flex-1 overflow-auto bg-muted/30 rounded-lg p-8">
+              {slides[previewSlideIndex] && (
+                <div className="space-y-4">
+                  <h2 className="text-3xl font-bold text-foreground">
+                    {slides[previewSlideIndex].title}
+                  </h2>
+                  {slides[previewSlideIndex].content && slides[previewSlideIndex].content.length > 0 && (
+                    <div className="mt-6 space-y-3">
+                      {slides[previewSlideIndex].content.map((item, idx) => (
+                        <div key={idx} className="flex gap-3">
+                          <div className="h-2 w-2 mt-2 rounded-full bg-primary shrink-0" />
+                          <p className="text-lg text-foreground">{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {slides[previewSlideIndex].speaker_notes && (
+                    <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <p className="text-sm font-semibold text-yellow-900">Speaker Notes:</p>
+                      <p className="text-sm text-yellow-800 mt-2">
+                        {slides[previewSlideIndex].speaker_notes}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </CardContent>
+            <div className="flex items-center justify-between gap-4 p-4 border-t">
+              <Button
+                onClick={() => setPreviewSlideIndex(Math.max(0, previewSlideIndex - 1))}
+                disabled={previewSlideIndex === 0}
+                variant="outline"
+              >
+                ← Previous
+              </Button>
+              <div className="text-sm text-muted-foreground">
+                {previewSlideIndex + 1} / {slides.length}
+              </div>
+              <Button
+                onClick={() => setPreviewSlideIndex(Math.min(slides.length - 1, previewSlideIndex + 1))}
+                disabled={previewSlideIndex === slides.length - 1}
+                variant="outline"
+              >
+                Next →
+              </Button>
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   )
 }
