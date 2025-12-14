@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/contexts/auth-context"
 import { Toaster } from "@/components/ui/sonner"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -38,6 +39,8 @@ export default function RootLayout({
                 </AuthProvider>
                 <Analytics />
                 <SpeedInsights/>
+                <GoogleAnalytics gaId="G-V3Q2TL68R6" />
+                {/*<GoogleTagManager gtmId="GTM-XYZ" /> */}
             </body>
         </html>
     )
