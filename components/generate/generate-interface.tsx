@@ -24,13 +24,38 @@ import { PresentationPreview } from "./presentation-preview"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
 
+interface PresentationPreviewProps {
+    data: {
+        success: boolean;
+        message: string;
+        slideData: {
+            title: string;
+            imagequery?: string;
+            slides: {
+                title: string;
+                layout: string;
+                type?: string;
+                content: string[];
+                speaker_notes?: string;
+            }[]
+        }
+        downloadUrl: string
+    }
+}
+
 interface GeneratedPresentation {
     downloadUrl: string
-    meta?: {
-        title?: string
-        slides?: Array<{
+    presentationId: string
+    remainingCredits: number
+    slideData: {
+        title: string
+        imagequery?: string
+        slides: Array<{
+            layout: string
             title: string
-            content: string[]
+            type?: string
+            content?: string[]
+            speaker_notes?: string
         }>
     }
 }
@@ -53,7 +78,8 @@ export function GenerateInterface() {
         setGeneratedData(null)
 
         try {
-            const response = await fetch(`${API_BASE_URL}/api/generate-ppt`, {
+            // Step 1: Generate slide JSON from prompt
+            const generateResponse = await fetch(`${API_BASE_URL}/api/generate/`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -64,20 +90,44 @@ export function GenerateInterface() {
                 }),
             })
 
-            const data = await response.json()
+            const generateData = await generateResponse.json()
+            console.log(generateData)
 
-            if (response.ok && data.success) {
-                setGeneratedData({
-                    downloadUrl: data.downloadUrl,
-                    meta: data.meta,
-                })
-                toast.success("Presentation generated successfully!")
-            } else {
-                throw new Error(data.message || "Generation failed")
+            if (!generateResponse.ok || !generateData.success) {
+                throw new Error(generateData.error || generateData.message || "Generation failed")
             }
+
+            // Step 2: Generate PPTX from slide JSON
+            const pptxResponse = await fetch(`${API_BASE_URL}/api/pptx/`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    slideData: generateData.slideData,
+                    theme: "modern",
+                    promptUsed: inputText,
+                }),
+            })
+
+            const pptxData = await pptxResponse.json()
+
+            if (!pptxResponse.ok || !pptxData.success) {
+                throw new Error(pptxData.error || pptxData.message || "PPTX generation failed")
+            }
+
+            setGeneratedData({
+                downloadUrl: pptxData.downloadUrl,
+                presentationId: pptxData.presentationId,
+                remainingCredits: generateData.remainingCredits,
+                slideData: generateData.slideData,
+            })
+            
+            toast.success(`Presentation generated! ${generateData.remainingCredits} credits remaining.`)
         } catch (error) {
             console.error("Generation error:", error)
-            toast.error("Failed to generate presentation. Please try again.")
+            toast.error(error instanceof Error ? error.message : "Failed to generate presentation. Please try again.")
         } finally {
             setIsGenerating(false)
         }
@@ -193,7 +243,12 @@ export function GenerateInterface() {
                 {/* Content Area */}
                 <div className="flex-1 overflow-y-auto">
                     {generatedData ? (
-                        <PresentationPreview data={generatedData} />
+                        <PresentationPreview data={{
+                            success: true,
+                            message: "Presentation generated successfully",
+                            slideData: generatedData.slideData,
+                            downloadUrl: generatedData.downloadUrl
+                        }} />
                     ) : (
                         <div className="flex h-full flex-col items-center justify-center p-8">
                             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">

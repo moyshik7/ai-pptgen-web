@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server"
 const DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID
 const DISCORD_CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET
 const REDIRECT_URI = process.env.NEXT_PUBLIC_DISCORD_REDIRECT_URI
+const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
 
 export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams
@@ -15,6 +16,7 @@ export async function GET(request: NextRequest) {
     }
 
     try {
+        /*
         // Exchange code for access token
         const tokenResponse = await fetch(
             "https://discord.com/api/oauth2/token",
@@ -49,15 +51,31 @@ export async function GET(request: NextRequest) {
         })
 
         const userData = await userResponse.json()
+        */
 
-        // Redirect to a page that will handle the login with the user data
+        // Call backend API to authenticate
+        const backendAuthResponse = await fetch(`${BACKEND_API_URL}/api/auth/callback?code=${code}`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+            },
+        })
+
+        const backendAuthData = await backendAuthResponse.json()
+
+        if (!backendAuthData.success || !backendAuthData.token) {
+            return NextResponse.redirect(
+                new URL("/login?error=backend_auth_failed", request.url)
+            )
+        }
+
+        // Prepare login data with token
         const loginData = {
-            discordId: userData.id,
-            username: userData.username,
-            email: userData.email,
-            avatar: userData.avatar
-                ? `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`
-                : null,
+            token: backendAuthData.token,
+            discordId: backendAuthData.user.discordId,
+            username: backendAuthData.user.username,
+            email: backendAuthData.user.email,
+            avatar: backendAuthData.user.avatar,
         }
 
         // Encode the user data and redirect to complete login on client side

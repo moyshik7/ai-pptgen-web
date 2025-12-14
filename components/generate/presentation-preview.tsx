@@ -11,64 +11,49 @@ import {
     Maximize2,
 } from "lucide-react"
 
-interface PresentationPreviewProps {
+/*
+{
+    "success": true,
+    "message": "Slide JSON generated successfully from prompt",
+    "slideData": {
+        "title": "Our Solar System: A Journey Through Space",
+        "imagequery": "Colorful illustration of the solar system with planets and stars",
+        "slides": [
+            {
+                "layout": "TITLE",
+                "title": "Our Solar System: A Journey Through Space",
+                "content": [],
+                "type": "BULLETS",
+                "speaker_notes": "Welcome everyone to our exploration of the solar system. Today, we'll embark on a fascinating journey to discover the wonders of our cosmic neighborhood."
+            }
+        ]
+    },
+    "presentationId": "693ea413382ebe68d6099eb6",
+    "remainingCredits": 0
+}
+*/
+
+export interface PresentationPreviewProps {
     data: {
-        downloadUrl: string
-        meta?: {
-            title?: string
-            slides?: Array<{
-                title: string
-                content: string[]
-            }>
+        success: boolean;
+        message: string;
+        slideData: {
+            title: string;
+            imagequery?: string;
+            slides: {
+                title: string;
+                layout: string;
+                type?: string;
+                content?: string[];
+                speaker_notes?: string;
+            }[]
         }
+        downloadUrl: string
     }
 }
 
-// Mock slides for preview - in production, this would come from the API meta
-const mockSlides = [
-    {
-        title: "Introduction to AI",
-        content: [
-            "What is Artificial Intelligence?",
-            "History and Evolution",
-            "Current State of AI",
-        ],
-    },
-    {
-        title: "Key Concepts",
-        content: [
-            "Machine Learning",
-            "Deep Learning",
-            "Neural Networks",
-            "Natural Language Processing",
-        ],
-    },
-    {
-        title: "Applications",
-        content: ["Healthcare", "Finance", "Transportation", "Entertainment"],
-    },
-    {
-        title: "Benefits & Challenges",
-        content: [
-            "Increased Efficiency",
-            "Cost Reduction",
-            "Ethical Considerations",
-            "Job Displacement Concerns",
-        ],
-    },
-    {
-        title: "Future Outlook",
-        content: [
-            "Emerging Trends",
-            "Predictions for 2030",
-            "Recommendations",
-            "Conclusion",
-        ],
-    },
-]
-
 export function PresentationPreview({ data }: PresentationPreviewProps) {
-    const slides = data.meta?.slides || mockSlides
+    const slides = data.slideData.slides;
     const [currentSlide, setCurrentSlide] = useState(0)
 
     const goToPrevious = () => {
@@ -89,7 +74,7 @@ export function PresentationPreview({ data }: PresentationPreviewProps) {
             <div className="mb-6 flex items-center justify-between">
                 <div>
                     <h2 className="text-xl font-bold">
-                        {data.meta?.title || "Generated Presentation"}
+                        {data.slideData.title || "Generated Presentation"}
                     </h2>
                     <p className="text-sm text-muted-foreground">
                         {slides.length} slides generated
@@ -120,7 +105,7 @@ export function PresentationPreview({ data }: PresentationPreviewProps) {
                                         {slides[currentSlide].title}
                                     </h3>
                                     <ul className="space-y-3">
-                                        {slides[currentSlide].content.map(
+                                        {(slides[currentSlide].content || []).map(
                                             (item, index) => (
                                                 <li
                                                     key={index}
@@ -204,7 +189,7 @@ export function PresentationPreview({ data }: PresentationPreviewProps) {
                                     </span>
                                 </div>
                                 <p className="mt-1 text-xs text-muted-foreground">
-                                    {slide.content.length} bullet points
+                                    + {slide?.content?.length || 0}
                                 </p>
                             </button>
                         ))}

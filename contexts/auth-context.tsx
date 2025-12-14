@@ -5,18 +5,24 @@ import { createContext, useContext, useState, useEffect, useCallback, type React
 interface User {
   id: string
   username: string
+  discordId: string
   email: string
   avatar?: string
+  plan?: string
+  credits?: number
+  validity?: string
+  createdAt?: string
 }
 
 interface AuthContextType {
   user: User | null
   token: string | null
   isLoading: boolean
-  login: (discordData: {
+  login: (authData: {
+    token: string
     discordId: string
     username: string
-    email: string
+    email?: string
     avatar?: string
   }) => Promise<void>
   logout: () => void
@@ -45,48 +51,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = useCallback(
-    async (discordData: {
+    async (authData: {
+      token: string
       discordId: string
       username: string
-      email: string
+      email?: string
       avatar?: string
     }) => {
       try {
-        console.log("[Chitrolekha] Calling login API with:", discordData)
-        const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-          method: "POST",
+        console.log("[Chitrolekha] Starting login process with token")
+        
+        // Store token first
+        setToken(authData.token)
+        localStorage.setItem("chitrolekha_token", authData.token)
+
+        // Fetch user profile with the token to get full user data
+        const response = await fetch(`${API_BASE_URL}/api/user/`, {
+          method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${authData.token}`,
           },
-          body: JSON.stringify(discordData),
         })
 
         console.log("[Chitrolekha] API response status:", response.status)
         const data = await response.json()
         console.log("[Chitrolekha] API response data:", data)
 
-        // Check if response has success field, or if it directly has token/user
-        const isSuccess = data.success === true || (data.token && data.user) || response.ok
-
-        if (isSuccess) {
-          const authToken = data.token || data.access_token || data.jwt
-          const authUser = data.user || {
-            id: discordData.discordId,
-            username: discordData.username,
-            email: discordData.email,
-            avatar: discordData.avatar,
-          }
-
-          console.log("[Chitrolekha] Login successful, setting token and user")
-          setToken(authToken)
+        // Check if response has success field
+        if (data.success && data.user) {
+          const authUser = data.user
+          console.log("[Chitrolekha] Login successful, setting user")
           setUser(authUser)
-          localStorage.setItem("chitrolekha_token", authToken)
           localStorage.setItem("chitrolekha_user", JSON.stringify(authUser))
         } else {
-          throw new Error(data.message || data.error || "Login failed")
+          throw new Error(data.error || "Failed to fetch user profile")
         }
       } catch (error) {
         console.error("[Chitrolekha] Login error:", error)
+        // Clear auth state on error
+        setToken(null)
+        setUser(null)
+        localStorage.removeItem("chitrolekha_token")
+        localStorage.removeItem("chitrolekha_user")
         throw error
       }
     },

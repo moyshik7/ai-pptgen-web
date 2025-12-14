@@ -26,16 +26,18 @@ function AuthCompleteContent() {
 
             if (data) {
                 try {
-                    const userData = JSON.parse(decodeURIComponent(data))
-                    console.log("[Chitrolekha] Parsed user data:", userData)
-                    await login(userData)
+                    const authData = JSON.parse(decodeURIComponent(data))
+                    console.log("[Chitrolekha] Parsed auth data (token present):", !!authData.token)
+                    
+                    // Call login with auth data including token
+                    await login(authData)
                     console.log(
                         "[Chitrolekha] Login successful, redirecting..."
                     )
                     router.push("/generate")
                 } catch (error) {
                     console.error("[Chitrolekha] Auth completion error:", error)
-                    router.push("/login?error=login_failed")
+                    router.push(`/login?error=login_failed`)
                 }
             } else {
                 router.push("/login?error=no_data")
