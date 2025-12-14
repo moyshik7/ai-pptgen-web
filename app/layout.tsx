@@ -10,27 +10,33 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Chitrolekha - AI Presentation Generator",
-  description:
-    "Transform your ideas into stunning presentations with AI. Generate PowerPoint presentations from text, thesis, and documents instantly.",
-  generator: "Chitrolekha",
-  keywords: ["AI", "presentation", "PowerPoint", "generator", "Bengali", "slides"],
+    title: "Chitrolekha - AI Presentation Generator",
+    description:
+        "Transform your ideas into stunning presentations with AI. Generate PowerPoint presentations from text, thesis, and documents instantly.",
+    generator: "Chitrolekha",
+    keywords: [
+        "AI",
+        "presentation",
+        "PowerPoint",
+        "generator",
+        "slides",
+    ],
 }
 
 export default function RootLayout({
-  children,
+    children,
 }: Readonly<{
-  children: React.ReactNode
+    children: React.ReactNode
 }>) {
-  return (
-    <html lang="en">
-      <body className="font-sans antialiased">
-        <AuthProvider>
-          {children}
-          <Toaster />
-        </AuthProvider>
-        <Analytics />
-      </body>
-    </html>
-  )
+    return (
+        <html lang="en">
+            <body className="font-sans antialiased">
+                <AuthProvider>
+                    {children}
+                    <Toaster />
+                </AuthProvider>
+                <Analytics />
+            </body>
+        </html>
+    )
 }
