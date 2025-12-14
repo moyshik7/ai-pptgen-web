@@ -124,7 +124,7 @@ export function PresentationPreview({ data }: PresentationPreviewProps) {
                     <Card className="flex-1 overflow-hidden">
                         <CardContent className="flex h-full flex-col p-0">
                             {/* Slide Content */}
-                            <div className="flex flex-1 flex-col bg-gradient-to-br from-primary/5 to-accent/5 p-8">
+                            <div className="flex flex-1 flex-col bg-linear-to-br from-primary/5 to-accent/5 p-8">
                                 <div className="mb-auto">
                                     <span className="text-xs font-medium text-muted-foreground">
                                         Slide {currentSlide + 1} of{" "}

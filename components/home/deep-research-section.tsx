@@ -28,7 +28,7 @@ const researchFeatures = [
 
 export function DeepResearchSection() {
     return (
-        <section className="border-t border-border bg-gradient-to-b from-primary/5 to-transparent py-20">
+        <section className="border-t border-border bg-linear-to-b from-primary/5 to-transparent py-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid gap-12 lg:grid-cols-2 lg:gap-8 lg:items-center">
                     {/* Left Content */}

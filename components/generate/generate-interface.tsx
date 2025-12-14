@@ -269,7 +269,7 @@ export function GenerateInterface() {
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value)}
                                 onKeyDown={handleKeyDown}
-                                className="min-h-[60px] max-h-[200px] flex-1 resize-none border-0 bg-transparent p-0 focus-visible:ring-0"
+                                className="min-h-15 max-h-50 flex-1 resize-none border-0 bg-transparent p-0 focus-visible:ring-0"
                                 disabled={isGenerating}
                             />
                             <Button
