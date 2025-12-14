@@ -20,7 +20,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { toast } from "sonner"
-import { PresentationPreview } from "./presentation-preview"
+import { SlideEditor } from "./slide-editor"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
 
@@ -97,29 +97,10 @@ export function GenerateInterface() {
                 throw new Error(generateData.error || generateData.message || "Generation failed")
             }
 
-            // Step 2: Generate PPTX from slide JSON
-            const pptxResponse = await fetch(`${API_BASE_URL}/api/pptx/`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`,
-                },
-                body: JSON.stringify({
-                    slideData: generateData.slideData,
-                    theme: "modern",
-                    promptUsed: inputText,
-                }),
-            })
-
-            const pptxData = await pptxResponse.json()
-
-            if (!pptxResponse.ok || !pptxData.success) {
-                throw new Error(pptxData.error || pptxData.message || "PPTX generation failed")
-            }
-
+            // Store the data without generating PPTX yet - will be generated on download
             setGeneratedData({
-                downloadUrl: pptxData.downloadUrl,
-                presentationId: pptxData.presentationId,
+                downloadUrl: `${generateData.slideData.title || "presentation"}.pptx`,
+                presentationId: generateData.presentationId,
                 remainingCredits: generateData.remainingCredits,
                 slideData: generateData.slideData,
             })
@@ -243,12 +224,7 @@ export function GenerateInterface() {
                 {/* Content Area */}
                 <div className="flex-1 overflow-y-auto">
                     {generatedData ? (
-                        <PresentationPreview data={{
-                            success: true,
-                            message: "Presentation generated successfully",
-                            slideData: generatedData.slideData,
-                            downloadUrl: generatedData.downloadUrl
-                        }} />
+                        <SlideEditor slideData={generatedData.slideData} />
                     ) : (
                         <div className="flex h-full flex-col items-center justify-center p-8">
                             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">

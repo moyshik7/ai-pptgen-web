@@ -9,7 +9,10 @@ import {
     ChevronRight,
     FileText,
     Maximize2,
+    Loader2,
 } from "lucide-react"
+import { generatePPTX } from "@/lib/pptx-generator"
+import { toast } from "sonner"
 
 /*
 {
@@ -55,6 +58,7 @@ export interface PresentationPreviewProps {
 export function PresentationPreview({ data }: PresentationPreviewProps) {
     const slides = data.slideData.slides;
     const [currentSlide, setCurrentSlide] = useState(0)
+    const [isDownloading, setIsDownloading] = useState(false)
 
     const goToPrevious = () => {
         setCurrentSlide((prev) => (prev > 0 ? prev - 1 : slides.length - 1))
@@ -64,8 +68,22 @@ export function PresentationPreview({ data }: PresentationPreviewProps) {
         setCurrentSlide((prev) => (prev < slides.length - 1 ? prev + 1 : 0))
     }
 
-    const handleDownload = () => {
-        window.open(data.downloadUrl, "_blank")
+    const handleDownload = async () => {
+        setIsDownloading(true)
+        try {
+            const fileName = `${data.slideData.title || "presentation"}.pptx`
+            await generatePPTX({
+                slideData: data.slideData,
+                theme: "modern",
+                fileName,
+            })
+            toast.success("Presentation downloaded successfully!")
+        } catch (error) {
+            console.error("Download error:", error)
+            toast.error("Failed to download presentation. Please try again.")
+        } finally {
+            setIsDownloading(false)
+        }
     }
 
     return (
@@ -80,9 +98,22 @@ export function PresentationPreview({ data }: PresentationPreviewProps) {
                         {slides.length} slides generated
                     </p>
                 </div>
-                <Button onClick={handleDownload} className="gap-2">
-                    <Download className="h-4 w-4" />
-                    Download PowerPoint
+                <Button 
+                    onClick={handleDownload} 
+                    className="gap-2"
+                    disabled={isDownloading}
+                >
+                    {isDownloading ? (
+                        <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Generating...
+                        </>
+                    ) : (
+                        <>
+                            <Download className="h-4 w-4" />
+                            Download PowerPoint
+                        </>
+                    )}
                 </Button>
             </div>
 
