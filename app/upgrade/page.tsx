@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { UpgradePage } from "@/components/upgrade/upgrade-page"
+import { Suspense } from "react"
 
 export const metadata = {
     title: "Upgrade | Chitrolekha",
@@ -12,7 +13,9 @@ export default function Page() {
         <div className="min-h-screen flex flex-col bg-white">
             <Navbar />
             <main className="flex-1">
-                <UpgradePage />
+                <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+                    <UpgradePage />
+                </Suspense>
             </main>
             <Footer />
         </div>
