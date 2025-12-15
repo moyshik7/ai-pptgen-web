@@ -5,9 +5,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Clock, Zap, Sparkles, Check } from "lucide-react"
 import Link from "next/link"
 import { useAuth } from "@/contexts/auth-context"
+import { PRICING_PLANS, formatPrice } from "@/lib/pricing"
 
 export function OneNightStand() {
     const { isAuthenticated, user } = useAuth()
+    const plan = PRICING_PLANS["one-night-stand"]
 
     return (
         <div className="mt-20">
@@ -30,45 +32,21 @@ export function OneNightStand() {
                                 Limited Time Access
                             </div>
                             <h3 className="mt-4 text-3xl font-bold">
-                                One Night Stand
+                                {plan.name}
                             </h3>
                             <p className="mt-2 text-muted-foreground">
-                                Get full Pro features for 72 hours. Perfect for
-                                that last-minute presentation you need to nail.
-                                No strings attached.
+                                {plan.description}
                             </p>
 
                             <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-                                <div className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 text-primary" />
-                                    <span className="text-sm">
-                                        12 presentations
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 text-primary" />
-                                    <span className="text-sm">
-                                        Premium templates
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 text-primary" />
-                                    <span className="text-sm">
-                                        All export formats
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 text-primary" />
-                                    <span className="text-sm">
-                                        Advanced AI model
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 text-primary" />
-                                    <span className="text-sm">
-                                        Priority support
-                                    </span>
-                                </div>
+                                {plan.features.slice(0, 5).map((feature, index) => (
+                                    <div key={index} className="flex items-center gap-2">
+                                        <Check className="h-4 w-4 text-primary" />
+                                        <span className="text-sm">
+                                            {feature}
+                                        </span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
 
@@ -77,13 +55,13 @@ export function OneNightStand() {
                             <div className="flex items-center gap-2">
                                 <Zap className="h-6 w-6 text-primary" />
                                 <span className="text-lg font-semibold">
-                                    48 Hours of Subscription
+                                    {plan.period === "one-time" ? "One-Time Access" : plan.period}
                                 </span>
                             </div>
                             <div className="mt-4 text-center">
-                                <span className="text-5xl font-bold">৳99</span>
+                                <span className="text-5xl font-bold">{formatPrice(plan)}</span>
                                 <span className="text-muted-foreground">
-                                    /once
+                                    {plan.period === "one-time" ? "/once" : plan.period}
                                 </span>
                             </div>
                             <p className="mt-2 text-sm text-muted-foreground">
@@ -95,18 +73,14 @@ export function OneNightStand() {
                                 asChild
                             >
                                 <Link
-                                    href={
-                                        user?.plan === "free"
-                                            ? "/upgrade?plan=one-night-stand"
-                                            : "/generate"
-                                    }
+                                    href="/upgrade?plan=one-night-stand"
                                 >
                                     <Sparkles className="h-4 w-4" />
                                     Get Started Now
                                 </Link>
                             </Button>
                             <p className="mt-4 text-center text-xs text-muted-foreground">
-                                No auto-renewal. Access expires after 48 hours.
+                                No auto-renewal. Access expires after your time is up.
                             </p>
                         </div>
                     </div>
