@@ -48,6 +48,22 @@ export function Footer() {
                                     Generate
                                 </Link>
                             </li>
+                            <li>
+                                <Link
+                                    href="/features"
+                                    className="text-sm text-muted-foreground hover:text-foreground"
+                                >
+                                    Features
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/students"
+                                    className="text-sm text-muted-foreground hover:text-foreground"
+                                >
+                                    For Students
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 
