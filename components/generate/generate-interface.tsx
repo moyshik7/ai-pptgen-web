@@ -6,42 +6,16 @@ import { useState } from "react"
 import { useAuth } from "@/contexts/auth-context"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
-    Sparkles,
     Send,
-    FileText,
-    Home,
-    LogOut,
-    Plus,
     Loader2,
-    ChevronLeft,
-    ChevronRight,
 } from "lucide-react"
-import Link from "next/link"
 import { toast } from "sonner"
 import { SlideEditor } from "./slide-editor"
+import Image from "next/image"
+import { Navbar } from "../navbar"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
-
-interface PresentationPreviewProps {
-    data: {
-        success: boolean;
-        message: string;
-        slideData: {
-            title: string;
-            imagequery?: string;
-            slides: {
-                title: string;
-                layout: string;
-                type?: string;
-                content: string[];
-                speaker_notes?: string;
-            }[]
-        }
-        downloadUrl: string
-    }
-}
 
 interface GeneratedPresentation {
     downloadUrl: string
@@ -61,12 +35,11 @@ interface GeneratedPresentation {
 }
 
 export function GenerateInterface() {
-    const { user, token, logout } = useAuth()
+    const { token } = useAuth()
     const [inputText, setInputText] = useState("")
     const [isGenerating, setIsGenerating] = useState(false)
     const [generatedData, setGeneratedData] =
         useState<GeneratedPresentation | null>(null)
-    const [sidebarOpen, setSidebarOpen] = useState(true)
 
     const handleGenerate = async () => {
         if (!inputText.trim()) {
@@ -78,37 +51,50 @@ export function GenerateInterface() {
         setGeneratedData(null)
 
         try {
-            // Step 1: Generate slide JSON from prompt
-            const generateResponse = await fetch(`${API_BASE_URL}/api/generate/`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`,
-                },
-                body: JSON.stringify({
-                    userText: inputText,
-                }),
-            })
+            const generateResponse = await fetch(
+                `${API_BASE_URL}/api/generate/`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({
+                        userText: inputText,
+                    }),
+                }
+            )
 
             const generateData = await generateResponse.json()
             console.log(generateData)
 
             if (!generateResponse.ok || !generateData.success) {
-                throw new Error(generateData.error || generateData.message || "Generation failed")
+                throw new Error(
+                    generateData.error ||
+                        generateData.message ||
+                        "Generation failed"
+                )
             }
 
-            // Store the data without generating PPTX yet - will be generated on download
             setGeneratedData({
-                downloadUrl: `${generateData.slideData.title || "presentation"}.pptx`,
+                downloadUrl: `${
+                    generateData.slideData.title || "presentation"
+                }.pptx`,
                 presentationId: generateData.presentationId,
                 remainingCredits: generateData.remainingCredits,
                 slideData: generateData.slideData,
             })
-            
-            toast.success(`Presentation generated! ${generateData.remainingCredits} credits remaining.`)
+
+            toast.success(
+                `Presentation generated! ${generateData.remainingCredits} credits remaining.`
+            )
         } catch (error) {
             console.error("Generation error:", error)
-            toast.error(error instanceof Error ? error.message : "Failed to generate presentation. Please try again.")
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to generate presentation. Please try again."
+            )
         } finally {
             setIsGenerating(false)
         }
@@ -122,113 +108,21 @@ export function GenerateInterface() {
     }
 
     return (
-        <div className="flex h-screen bg-background">
-            {/* Sidebar */}
-            <aside
-                className={`${
-                    sidebarOpen ? "w-64" : "w-0"
-                } flex flex-col border-r border-border bg-muted/30 transition-all duration-300 overflow-hidden`}
-            >
-                <div className="flex h-16 items-center justify-between border-b border-border px-4">
-                    <Link href="/" className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-                            <Sparkles className="h-4 w-4 text-primary-foreground" />
-                        </div>
-                        <span className="font-bold">Chitrolekha</span>
-                    </Link>
-                </div>
-
-                <div className="flex-1 overflow-y-auto p-4">
-                    <Button
-                        variant="outline"
-                        className="w-full justify-start gap-2 bg-transparent"
-                        onClick={() => {
-                            setInputText("")
-                            setGeneratedData(null)
-                        }}
-                    >
-                        <Plus className="h-4 w-4" />
-                        New Presentation
-                    </Button>
-
-                    <div className="mt-6">
-                        <p className="mb-2 text-xs font-medium uppercase text-muted-foreground">
-                            Quick Actions
-                        </p>
-                        <div className="space-y-1">
-                            <Button
-                                variant="ghost"
-                                className="w-full justify-start"
-                                asChild
-                            >
-                                <Link href="/">
-                                    <Home className="mr-2 h-4 w-4" />
-                                    Home
-                                </Link>
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                className="w-full justify-start"
-                                asChild
-                            >
-                                <Link href="/profile">
-                                    <FileText className="mr-2 h-4 w-4" />
-                                    My Projects
-                                </Link>
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-
-                {/* User section */}
-                <div className="border-t border-border p-4">
-                    <div className="flex items-center gap-3">
-                        <Avatar className="h-8 w-8">
-                            <AvatarImage
-                                src={user?.avatar || "/placeholder.svg"}
-                            />
-                            <AvatarFallback className="bg-primary text-primary-foreground">
-                                {user?.username?.charAt(0).toUpperCase()}
-                            </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1 truncate">
-                            <p className="text-sm font-medium truncate">
-                                {user?.username}
-                            </p>
-                            <p className="text-xs text-muted-foreground truncate">
-                                {user?.email}
-                            </p>
-                        </div>
-                        <Button variant="ghost" size="icon" onClick={logout}>
-                            <LogOut className="h-4 w-4" />
-                        </Button>
-                    </div>
-                </div>
-            </aside>
-
-            {/* Toggle sidebar button */}
-            <button
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-r-lg border border-l-0 border-border bg-background p-1.5 text-muted-foreground hover:text-foreground transition-all"
-                style={{ left: sidebarOpen ? "256px" : "0" }}
-            >
-                {sidebarOpen ? (
-                    <ChevronLeft className="h-4 w-4" />
-                ) : (
-                    <ChevronRight className="h-4 w-4" />
-                )}
-            </button>
-
-            {/* Main Content */}
+        <div className="flex h-screen bg-background flex-col">
+            <Navbar/>
             <main className="flex flex-1 flex-col">
-                {/* Content Area */}
                 <div className="flex-1 overflow-y-auto">
                     {generatedData ? (
                         <SlideEditor slideData={generatedData.slideData} />
                     ) : (
                         <div className="flex h-full flex-col items-center justify-center p-8">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
-                                <Sparkles className="h-8 w-8 text-primary" />
+                            <div className="flex w-40 items-center justify-center rounded-lg">
+                                <Image
+                                    src="/logo.png"
+                                    alt="Chitrolekha Logo"
+                                    width={256}
+                                    height={256}
+                                />
                             </div>
                             <h1 className="mt-6 text-2xl font-bold">
                                 Create a Presentation

@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useAuth } from "@/contexts/auth-context"
 
 export function OneNightStand() {
-    const { isAuthenticated } = useAuth()
+    const { isAuthenticated, user } = useAuth()
 
     return (
         <div className="mt-20">
@@ -42,7 +42,7 @@ export function OneNightStand() {
                                 <div className="flex items-center gap-2">
                                     <Check className="h-4 w-4 text-primary" />
                                     <span className="text-sm">
-                                        9 presentations
+                                        12 presentations
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export function OneNightStand() {
                             <div className="flex items-center gap-2">
                                 <Zap className="h-6 w-6 text-primary" />
                                 <span className="text-lg font-semibold">
-                                    72 Hours of Pro
+                                    48 Hours of Subscription
                                 </span>
                             </div>
                             <div className="mt-4 text-center">
@@ -96,9 +96,9 @@ export function OneNightStand() {
                             >
                                 <Link
                                     href={
-                                        isAuthenticated
-                                            ? "/generate"
-                                            : "/signup"
+                                        user?.plan === "free"
+                                            ? "/upgrade?plan=one-night-stand"
+                                            : "/generate"
                                     }
                                 >
                                     <Sparkles className="h-4 w-4" />
@@ -106,7 +106,7 @@ export function OneNightStand() {
                                 </Link>
                             </Button>
                             <p className="mt-4 text-center text-xs text-muted-foreground">
-                                No auto-renewal. Access expires after 72 hours.
+                                No auto-renewal. Access expires after 48 hours.
                             </p>
                         </div>
                     </div>
