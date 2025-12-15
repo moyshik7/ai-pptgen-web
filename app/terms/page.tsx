@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function TermsPage() {
     return (
-        <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 font-sans text-gray-600">
+        <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 font-sans">
             <Navbar />
             <div className="max-w-4xl mx-auto  shadow-xl rounded-lg overflow-hidden">
                 <div className="p-8 sm:p-12">

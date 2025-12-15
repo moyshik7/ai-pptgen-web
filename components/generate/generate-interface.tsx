@@ -108,7 +108,7 @@ export function GenerateInterface() {
     }
 
     return (
-        <div className="flex h-screen bg-background flex-col">
+        <div className="flex h-screen bg-[#dae2f8] bg-linear-to-r from-[#dae2f8] to-[#d6a4a4] flex-col">
             <Navbar/>
             <main className="flex flex-1 flex-col">
                 <div className="flex-1 overflow-y-auto">

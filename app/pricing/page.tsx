@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function PricingPage() {
     return (
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col ">
             <Navbar />
             <main className="flex-1">
                 <section className="py-20">
