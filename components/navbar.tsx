@@ -52,12 +52,6 @@ export function Navbar() {
                         >
                             Pricing
                         </Link>
-                        <Link
-                            href="/terms"
-                            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                            Terms
-                        </Link>
                         {isAuthenticated && (
                             <Link
                                 href="/generate"

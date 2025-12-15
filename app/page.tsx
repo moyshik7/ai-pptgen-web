@@ -8,7 +8,7 @@ import { DeepResearchSection } from "@/components/home/deep-research-section"
 
 export default function HomePage() {
     return (
-        <div className="flex min-h-screen flex-col bg-[#757F9A] bg-linear-to-r from-[#D7DDE8] to-[#757F9A]">
+        <div className="flex min-h-screen flex-col bg-[#2BC0E4] bg-linear-to-r from-[#EAECC6] to-[#2BC0E4]">
             <Navbar />
             <main className="flex-1">
                 <HeroSection />
