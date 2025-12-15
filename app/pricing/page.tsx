@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PricingCards } from "@/components/pricing/pricing-cards"
 import { OneNightStand } from "@/components/pricing/one-night-stand"
+import { TokensSection } from "@/components/pricing/tokens-section"
 
 export const metadata = {
     title: "Pricing - Chitrolekha",
@@ -26,6 +27,7 @@ export default function PricingPage() {
                         </div>
                         <OneNightStand />
                         <PricingCards />
+                        <TokensSection />
                     </div>
                 </section>
             </main>

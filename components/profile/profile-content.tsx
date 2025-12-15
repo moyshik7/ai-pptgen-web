@@ -116,7 +116,7 @@ export function ProfileDemoContent() {
                 <Card>
                     <CardContent className="p-4 text-center">
                         <div className="text-3xl font-bold text-primary">
-                            {user?.plan?.charAt(0).toUpperCase() || "N/A"}
+                            {user?.plan?.toUpperCase() || "N/A"}
                         </div>
                         <div className="text-sm text-muted-foreground">
                             Plan
