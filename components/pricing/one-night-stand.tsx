@@ -22,7 +22,7 @@ export function OneNightStand() {
                 </p>
             </div>
 
-            <Card className="mt-8 overflow-hidden border-2 border-dashed border-primary/50 bg-gradient-to-br from-primary/5 to-accent/5">
+            <Card className="mt-8 overflow-hidden border-2 border-dashed border-primary/50 bg-linear-to-br from-primary/5 to-accent/5">
                 <CardContent className="p-8">
                     <div className="flex flex-col items-center gap-8 lg:flex-row">
                         {/* Left side - Info */}

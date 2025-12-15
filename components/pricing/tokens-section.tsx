@@ -33,7 +33,7 @@ export function TokensSection() {
                 </p>
             </div>
 
-            <Card className="overflow-hidden border-2 border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50">
+            <Card className="overflow-hidden border-2 border-orange-200 bg-linear-to-br from-orange-50 to-amber-50">
                 <CardContent className="p-0">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0">
                         {/* Left Side - Information */}
@@ -55,7 +55,7 @@ export function TokensSection() {
                             <div className="space-y-3">
                                 {features.map((feature, index) => (
                                     <div key={index} className="flex items-start gap-3">
-                                        <Check className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
+                                        <Check className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
                                         <span className="text-sm text-gray-700">{feature}</span>
                                     </div>
                                 ))}
