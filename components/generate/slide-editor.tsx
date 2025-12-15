@@ -539,7 +539,7 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
             </div>
 
             {/* Slides List - Mobile/Tablet */}
-            <div className="w-full lg:hidden rounded-lg border border-border bg-muted/30 flex flex-col overflow-hidden h-48 shrink-0">
+            <div className="w-full lg:hidden rounded-lg border border-white flex flex-col overflow-hidden h-48 shrink-0 mt-5">
                 <div className="flex items-center justify-between shrink-0 gap-2 p-4 pb-2">
                     <h3 className="font-semibold">Slides</h3>
                     <Button
@@ -557,7 +557,7 @@ export function SlideEditor({ slideData, onDownload }: SlideEditorProps) {
                         <div
                             key={index}
                             onClick={() => setCurrentSlideIndex(index)}
-                            className={`flex-shrink-0 w-32 rounded-lg border-2 p-3 transition-all cursor-pointer snap-center ${
+                            className={`shrink-0 w-32 rounded-lg border-2 p-3 transition-all cursor-pointer snap-center border-white ${
                                 currentSlideIndex === index
                                     ? "border-primary bg-primary/10"
                                     : "border-border hover:border-primary/50"

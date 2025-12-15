@@ -155,7 +155,7 @@ export function GenerateInterface() {
                 </div>
 
                 {/* Input Area */}
-                <div className="border-t border-border bg-muted/30 p-4">
+                {generatedData ? <></> : <div className="border-t border-border bg-muted/30 p-4">
                     <div className="mx-auto max-w-3xl">
                         <div className="relative flex items-end gap-3 rounded-xl border border-border bg-card p-3 shadow-sm">
                             <Textarea
@@ -184,6 +184,7 @@ export function GenerateInterface() {
                         </p>
                     </div>
                 </div>
+                }
             </main>
         </div>
     )
