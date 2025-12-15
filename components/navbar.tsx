@@ -47,6 +47,18 @@ export function Navbar() {
                             Home
                         </Link>
                         <Link
+                            href="/features"
+                            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            Features
+                        </Link>
+                        <Link
+                            href="/students"
+                            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            For Students
+                        </Link>
+                        <Link
                             href="/pricing"
                             className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                         >
@@ -167,6 +179,20 @@ export function Navbar() {
                             onClick={() => setMobileMenuOpen(false)}
                         >
                             Home
+                        </Link>
+                        <Link
+                            href="/features"
+                            className="block rounded-md px-3 py-2 text-base font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+                            onClick={() => setMobileMenuOpen(false)}
+                        >
+                            Features
+                        </Link>
+                        <Link
+                            href="/students"
+                            className="block rounded-md px-3 py-2 text-base font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+                            onClick={() => setMobileMenuOpen(false)}
+                        >
+                            For Students
                         </Link>
                         <Link
                             href="/pricing"
