@@ -1,0 +1,10 @@
+User-Agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /auth/
+Disallow: /login
+Disallow: /signup
+Disallow: /profile
+
+Sitemap: https://chitrolekha.crackheads.dev/sitemap.xml
