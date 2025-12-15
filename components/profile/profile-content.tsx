@@ -82,7 +82,7 @@ export function ProfileDemoContent() {
                         <Badge variant="secondary">{user?.plan || "Free"} Plan</Badge>
                         <Badge variant="outline" className="gap-1">
                             <Calendar className="h-3 w-3" />
-                            {user?.credits || 0} Credits
+                            {(user?.credits || 0) + (user?.free_credits || 0)} Total Credits
                         </Badge>
                     </div>
                 </div>
@@ -92,7 +92,7 @@ export function ProfileDemoContent() {
             </div>
 
             {/* Stats */}
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <Card>
                     <CardContent className="p-4 text-center">
                         <div className="text-3xl font-bold text-primary">
@@ -109,7 +109,17 @@ export function ProfileDemoContent() {
                             {user?.credits || 0}
                         </div>
                         <div className="text-sm text-muted-foreground">
-                            Credits
+                            Paid Credits
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardContent className="p-4 text-center">
+                        <div className="text-3xl font-bold text-primary">
+                            {user?.free_credits || 0}
+                        </div>
+                        <div className="text-sm text-muted-foreground">
+                            Free Credits
                         </div>
                     </CardContent>
                 </Card>

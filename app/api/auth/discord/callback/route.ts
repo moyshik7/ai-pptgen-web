@@ -16,45 +16,7 @@ export async function GET(request: NextRequest) {
     }
 
     try {
-        /*
-        // Exchange code for access token
-        const tokenResponse = await fetch(
-            "https://discord.com/api/oauth2/token",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: new URLSearchParams({
-                    client_id: DISCORD_CLIENT_ID!,
-                    client_secret: DISCORD_CLIENT_SECRET!,
-                    grant_type: "authorization_code",
-                    code,
-                    redirect_uri: REDIRECT_URI!,
-                }),
-            }
-        )
-
-        const tokenData = await tokenResponse.json()
-
-        if (!tokenData.access_token) {
-            return NextResponse.redirect(
-                new URL("/login?error=token_failed", request.url)
-            )
-        }
-
-        // Get user info from Discord
-        const userResponse = await fetch("https://discord.com/api/users/@me", {
-            headers: {
-                Authorization: `Bearer ${tokenData.access_token}`,
-            },
-        })
-
-        const userData = await userResponse.json()
-        */
-
-        // Call backend API to authenticate
-        const backendAuthResponse = await fetch(`${BACKEND_API_URL}/api/auth/callback?code=${code}`, {
+        const backendAuthResponse = await fetch(`${BACKEND_API_URL}/api/auth/discord/callback?code=${code}`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -72,10 +34,11 @@ export async function GET(request: NextRequest) {
         // Prepare login data with token
         const loginData = {
             token: backendAuthData.token,
-            discordId: backendAuthData.user.discordId,
             username: backendAuthData.user.username,
             email: backendAuthData.user.email,
             avatar: backendAuthData.user.avatar,
+            login: backendAuthData.user.login,
+            loginid: backendAuthData.user.loginid,
         }
 
         // Encode the user data and redirect to complete login on client side

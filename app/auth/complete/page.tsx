@@ -19,21 +19,13 @@ function AuthCompleteContent() {
             hasAttemptedLogin.current = true
 
             const data = searchParams.get("data")
-            console.log(
-                "[Chitrolekha] Auth complete - data param:",
-                data ? "present" : "missing"
-            )
 
             if (data) {
                 try {
                     const authData = JSON.parse(decodeURIComponent(data))
-                    console.log("[Chitrolekha] Parsed auth data (token present):", !!authData.token)
                     
                     // Call login with auth data including token
                     await login(authData)
-                    console.log(
-                        "[Chitrolekha] Login successful, redirecting..."
-                    )
                     router.push("/generate")
                 } catch (error) {
                     console.error("[Chitrolekha] Auth completion error:", error)

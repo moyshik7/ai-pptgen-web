@@ -5,11 +5,13 @@ import { createContext, useContext, useState, useEffect, useCallback, type React
 interface User {
   id: string
   username: string
-  discordId: string
+  login: string;
+  loginid: string;
   email: string
   avatar?: string
   plan?: string
   credits?: number
+  free_credits?: number
   validity?: string
   createdAt?: string
 }
@@ -20,10 +22,11 @@ interface AuthContextType {
   isLoading: boolean
   login: (authData: {
     token: string
-    discordId: string
     username: string
     email?: string
     avatar?: string
+    login: string
+    loginid: string
   }) => Promise<void>
   logout: () => void
   isAuthenticated: boolean
@@ -53,10 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (authData: {
       token: string
-      discordId: string
       username: string
       email?: string
       avatar?: string
+      login: string
+      loginid: string
     }) => {
       try {
         console.log("[Chitrolekha] Starting login process with token")
