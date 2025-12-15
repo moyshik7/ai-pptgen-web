@@ -193,7 +193,7 @@ export default function ProjectPage() {
                   <CardTitle>Slide Preview</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="rounded-lg bg-gradient-to-br from-primary/5 to-primary/10 p-12 text-center min-h-96 flex flex-col justify-center items-center">
+                  <div className="rounded-lg bg-linear-to-br from-primary/5 to-primary/10 p-12 text-center min-h-96 flex flex-col justify-center items-center">
                     <div>
                       <h2 className="text-4xl font-bold">{currentSlide?.title}</h2>
                       {currentSlide?.content && currentSlide.content.length > 0 && (
