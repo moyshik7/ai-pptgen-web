@@ -80,7 +80,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href="/terms"
+                                    href="/privacy"
                                     className="text-sm text-muted-foreground hover:text-foreground"
                                 >
                                     Privacy Policy
