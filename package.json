@@ -1,6 +1,6 @@
 {
     "name": "chitrolekha",
-    "version": "0.1.8",
+    "version": "0.3.8",
     "private": true,
     "scripts": {
         "build": "next build --webpack",
