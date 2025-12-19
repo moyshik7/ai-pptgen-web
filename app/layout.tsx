@@ -1,10 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/contexts/auth-context"
 import { Toaster } from "@/components/ui/sonner"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css"
 
@@ -37,8 +35,6 @@ export default function RootLayout({
                     {children}
                     <Toaster />
                 </AuthProvider>
-                <Analytics />
-                <SpeedInsights/>
                 <GoogleAnalytics gaId="G-V3Q2TL68R6" />
                 {/*<GoogleTagManager gtmId="GTM-XYZ" /> */}
             </body>
