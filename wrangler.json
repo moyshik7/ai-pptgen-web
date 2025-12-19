@@ -21,5 +21,13 @@
             "binding": "NEXT_INC_CACHE_R2_BUCKET",
 			"bucket_name": "chitrolekha-cache",
 		}
-	]
+	],
+	"vars": {
+    	"NEXT_PUBLIC_GOOGLE_REDIRECT_URI": "https://chitrolekha.crackheads.dev/api/auth/google/callback",
+    	"NEXT_PUBLIC_APP_URL": "https://chitrolekha.crackheads.dev",
+    	"NEXT_PUBLIC_GOOGLE_CLIENT_ID": "727348440790-386qsonup9hsuevgvv11vpdk6p1677q5.apps.googleusercontent.com",
+    	"NEXT_PUBLIC_DISCORD_REDIRECT_URI": "https://chitrolekha.crackheads.dev/api/auth/discord/callback",
+    	"NEXT_PUBLIC_API_URL": "https://chitrolekha-backend-6ec50d9d7dc1.herokuapp.com",
+    	"NEXT_PUBLIC_DISCORD_CLIENT_ID": "1449440846658273292",
+  	},
 }
