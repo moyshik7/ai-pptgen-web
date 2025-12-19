@@ -12,10 +12,10 @@ import { Sparkles, Check } from "lucide-react"
 import Link from "next/link"
 
 const benefits = [
-    "Create unlimited presentations",
-    "Access premium templates",
+    "Create presentations from text",
+    "Access multiple templates",
     "Export to multiple formats",
-    "24/7 AI assistance",
+    "24/7 assistance",
 ]
 
 export function SignupForm() {
